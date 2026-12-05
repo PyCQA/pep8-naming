@@ -187,3 +187,15 @@ class C:
 class C:
     def __init__(this, a, /, b=None):
         pass
+
+#: N805
+class Feedback:
+    @override
+    def reportError(cls, fatalError=False):
+        pass
+
+#: N805
+class Feedback:
+    @typing.override
+    async def reportError(cls, fatalError=False):
+        pass

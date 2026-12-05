@@ -305,6 +305,16 @@ class ClassNameCheck(BaseASTCheck):
             yield self.err(node, 'N818', name=name)
 
 
+def _has_override_decorator(node):
+    for d in node.decorator_list:
+        if isinstance(d, ast.Name) and d.id == 'override':
+            return True
+        if (isinstance(d, ast.Attribute) and isinstance(d.value, ast.Name)
+                and d.value.id == 'typing' and d.attr == 'override'):
+            return True
+    return False
+
+
 class FunctionNameCheck(BaseASTCheck):
     """
     Function names should be lowercase, with words separated by underscores
@@ -318,16 +328,6 @@ class FunctionNameCheck(BaseASTCheck):
     N802 = "function name '{name}' should be lowercase"
     N807 = "function name '{name}' should not start and end with '__'"
 
-    @staticmethod
-    def has_override_decorator(node):
-        for d in node.decorator_list:
-            if isinstance(d, ast.Name) and d.id == 'override':
-                return True
-            if (isinstance(d, ast.Attribute) and isinstance(d.value, ast.Name)
-                    and d.value.id == 'typing' and d.attr == 'override'):
-                return True
-        return False
-
     def visit_functiondef(self, node, parents: Sequence, ignored: NameSet):
         function_type = getattr(node, 'function_type', FunctionType.FUNCTION)
         name = node.name
@@ -336,7 +336,7 @@ class FunctionNameCheck(BaseASTCheck):
         if name in ('__dir__', '__getattr__'):
             return
         if (function_type != FunctionType.FUNCTION
-                and self.has_override_decorator(node)):
+                and _has_override_decorator(node)):
             return
         if name.lower() != name:
             yield self.err(node, 'N802', name=name)
@@ -360,6 +360,7 @@ class FunctionArgNamesCheck(BaseASTCheck):
     N805 = "first argument of a method should be named 'self'"
 
     def visit_functiondef(self, node, parents: Sequence, ignored: NameSet):
+        function_type = getattr(node, 'function_type', FunctionType.FUNCTION)
         args = node.args.posonlyargs + node.args.args + node.args.kwonlyargs
 
         # Start by applying checks that are specific to the first argument.
@@ -371,11 +372,14 @@ class FunctionArgNamesCheck(BaseASTCheck):
         #       implementation allowed for that, so we retain that behavior
         #       for backwards compatibility.
         if args and (name := args[0].arg) and name not in ignored:
-            function_type = getattr(node, 'function_type', None)
             if function_type == FunctionType.METHOD and name != 'self':
                 yield self.err(args[0], 'N805')
             elif function_type == FunctionType.CLASSMETHOD and name != 'cls':
                 yield self.err(args[0], 'N804')
+
+        if (function_type != FunctionType.FUNCTION
+                and _has_override_decorator(node)):
+            return
 
         # Also add the special *arg and **kwarg arguments for the rest of the
         # checks when they're present. We didn't include them above because

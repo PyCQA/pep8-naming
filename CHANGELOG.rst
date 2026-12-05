@@ -5,6 +5,8 @@ Changes
 -------------------
 * Add support for Python 3.14 and 3.15.
 * Drop support for Python 3.9.
+* Ignore N803 for methods decorated with ``@override`` or ``@typing.override``,
+  while retaining N804 and N805 first-argument checks.
 
 0.15.1 - 2025-05-05
 -------------------

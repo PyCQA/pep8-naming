@@ -116,3 +116,73 @@ async def compare(a, b, *, key=None):
 #: N803
 async def compare(a, b, *, BAD=None):
     pass
+
+#: Okay
+class Feedback:
+    @override
+    def reportError(self, error, fatalError=False):
+        pass
+
+#: Okay
+class Feedback:
+    @typing.override
+    def reportError(self, firstValue, /, otherValue, *extraValues,
+                    keywordValue=None, **keywordValues):
+        pass
+
+#: Okay
+class Feedback:
+    @override
+    async def reportError(self, fatalError=False):
+        pass
+
+    @typing.override
+    async def anotherError(self, *, fatalError=False):
+        pass
+
+#: Okay
+class Feedback:
+    @classmethod
+    @override
+    def reportError(cls, fatalError=False):
+        pass
+
+    @staticmethod
+    @typing.override
+    def anotherError(fatalError=False):
+        pass
+
+#: Okay
+class Feedback:
+    @override
+    @classmethod
+    async def reportError(cls, fatalError=False):
+        pass
+
+    @typing.override
+    @staticmethod
+    async def anotherError(fatalError=False):
+        pass
+
+#: N803
+@override
+def report_error(fatalError=False):
+    pass
+
+#: N803
+@typing.override
+async def report_error(fatalError=False):
+    pass
+
+#: N803:4:19
+class Feedback:
+    @override
+    def reportError(self, fatalError=False):
+        def inner(innerValue):
+            pass
+
+#: N803
+class Feedback:
+    @other.override
+    def report_error(self, fatalError=False):
+        pass

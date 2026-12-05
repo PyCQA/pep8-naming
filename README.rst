@@ -77,6 +77,10 @@ These error codes are emitted:
 | _`N818` | error suffix in exception names (`exceptions`_)                 |
 +---------+-----------------------------------------------------------------+
 
+Methods decorated with ``@override`` or ``@typing.override`` are exempt from
+N802 and N803 so they can preserve the inherited method signature. N804 and
+N805 still check the first argument's name.
+
 .. _class names: https://www.python.org/dev/peps/pep-0008/#class-names
 .. _constants: https://www.python.org/dev/peps/pep-0008/#constants
 .. _exceptions: https://www.python.org/dev/peps/pep-0008/#exception-names
