@@ -80,6 +80,21 @@ class NewClassIsRequired:
 class Meta(type):
     async def __new__(self, name, bases, attrs):
         pass
+
+#: N804
+class Feedback:
+    @classmethod
+    @override
+    def reportError(self, fatalError=False):
+        pass
+
+#: N804
+class Feedback:
+    @classmethod
+    @typing.override
+    async def reportError(self, fatalError=False):
+        pass
+
 #: Okay
 class MetaMethod(type):
     async def test(cls):
