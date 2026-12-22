@@ -5,6 +5,7 @@ Changes
 -------------------
 * Add support for Python 3.14 and 3.15.
 * Drop support for Python 3.9.
+* Fix a crash when checking class names inside ``match`` statements.
 
 0.15.1 - 2025-05-05
 -------------------
