@@ -32,3 +32,27 @@ class MixinActionClass(Mixin, MixinError):
 from decimal import Decimal
 class Decimal(Decimal):
     pass
+#: N818
+match 1:
+    case 1:
+        class ActionClass(Exception):
+            pass
+#: N818
+match 1:
+    case 1:
+        class ActionError(Exception):
+            pass
+        match 2:
+            case 2:
+                class DeepActionClass(ActionError):
+                    pass
+#: Okay
+match 2:
+    case 1:
+        class BaseError(Exception):
+            pass
+    case 2:
+        class BaseError:
+            pass
+        class Child(BaseError):
+            pass

@@ -277,6 +277,8 @@ class ClassNameCheck(BaseASTCheck):
     @classmethod
     def get_classdef(cls, name, parents: Sequence):
         for parent in parents:
+            if isinstance(parent, ast.Match):
+                continue
             for node in parent.body:
                 if isinstance(node, ast.ClassDef) and node.name == name:
                     return node
