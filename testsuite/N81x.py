@@ -14,6 +14,8 @@ from mod import GOOD as bad
 from mod import good as Bad
 #: N813:1:1
 from mod import CamelCase as noncamle
+#: Okay
+from mod import camelCase as cc
 #: N814:1:1
 from mod import CamelCase as CONSTANT
 #: N817:1:1

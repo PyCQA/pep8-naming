@@ -418,7 +418,8 @@ class ImportAsCheck(BaseASTCheck):
                 if asname.lower() != asname:
                     yield self.err(node, 'N812', **err_kwargs)
             elif asname.islower():
-                yield self.err(node, 'N813', **err_kwargs)
+                if original_name[:1].isupper():
+                    yield self.err(node, 'N813', **err_kwargs)
             elif asname.isupper():
                 if ''.join(filter(str.isupper, original_name)) == asname:
                     yield self.err(node, 'N817', **err_kwargs)
